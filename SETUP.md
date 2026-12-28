@@ -28,8 +28,11 @@ M-Pesa linking (step 7) can wait until everything else works.
 
 1. In your GitHub repository for this app, open **Settings → Secrets and variables → Actions → New repository secret**, and add:
    - `SUPABASE_ACCESS_TOKEN`: the token from step 1.5
-   - `SUPABASE_PROJECT_REF`: the Reference ID from step 1.3
    - `SUPABASE_DB_PASSWORD`: the database password from step 1.2
+
+   Your project's Reference ID is already written into `.github/workflows/deploy-backend.yml`.
+   If you ever move to a new Supabase project, add a repository **variable** (not a secret)
+   called `SUPABASE_PROJECT_REF` with the new ID.
 2. Open the **Actions** tab, pick **Deploy backend**, and click **Run workflow**.
 3. Wait for the green tick. This creates the database, its security rules and the server functions.
    If it shows a red cross, open it and send the error to Claude.
