@@ -6,7 +6,7 @@ against the cars washed, and the owner gets an alert for every car plus an eveni
 
 - `web/` is the app that runs on phones (React, built with Vite).
 - `supabase/migrations/` is the database, its security rules and all the business rules.
-- `supabase/functions/` holds three small server functions: sending texts, receiving M-Pesa payments, and adding staff.
+- `supabase/functions/` holds four small server functions: sending texts, receiving M-Pesa payments, adding staff, and reading contracts.
 
 See **SETUP.md** for how to put it online, step by step.
 
@@ -18,7 +18,7 @@ See **SETUP.md** for how to put it online, step by step.
 | Take payment, cancel a car | ✓ | ✓ | ✓ | ✓ |
 | Cash-up, stock count | | ✓ | ✓ | ✓ |
 | See today's figures, alerts, record deliveries | | | ✓ | ✓ |
-| Prices, discounts, commission rate, staff, settings | | | | ✓ |
+| Prices, discounts, commission rate, staff, settings, contracts | | | | ✓ |
 
 ## Safeguards against fraud
 
@@ -32,6 +32,18 @@ See **SETUP.md** for how to put it online, step by step.
 - The daily cash-up is compared with the cash payments recorded; gaps go to the owner.
 - Stock use is worked out from the cars washed and compared with weekly counts; gaps go to the owner.
 - Warnings for cars logged outside working hours, two cancellations by one person in a day, and mostly-cash payments by one person.
+
+## Contract reader
+
+Under **More → Contracts**, the owner adds a contract as a PDF or photos of its pages. Claude reads it and lists
+loopholes and risks, each with the clause, the exact words and what to ask for. It also finds the end date and the
+notice period. The owner gets an alert and a text 90, 60, 30, 14, 7 and 1 days before the contract ends and before
+the last day to give notice, and on the day itself.
+
+Claude's reading can be wrong, so the app asks the owner to check the dates. It is not legal advice.
+
+- `supabase/functions/read-contract/review.ts` holds the instructions given to Claude and the shape of its answer.
+- `supabase/migrations/20261229000000_contracts.sql` holds the records, the privacy rules and the daily reminder job.
 
 ## Working on the code
 

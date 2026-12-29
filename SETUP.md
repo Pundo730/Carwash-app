@@ -117,6 +117,29 @@ This lets payments to your Paybill or Till appear in the app, so the cashier pic
    When approved, put the live keys in the secrets, set `MPESA_ENV` to `production`, register again,
    and in the app switch on **Settings → M-Pesa is linked**.
 
+## 8. Turn on the contract reader
+
+1. Sign up at platform.claude.com, add credit, and create an **API key**. Each contract read is charged to this
+   account. Set a monthly spend limit there. The model used needs Anthropic's standard 30-day data retention.
+2. In Supabase **Edge Functions → Secrets**, add `ANTHROPIC_API_KEY` with that key.
+3. In the app, open **More → Contracts** and add a contract. Check the dates it finds against the paper.
+4. Check the daily reminder is switched on. In the Supabase **SQL Editor**, run:
+
+   ```sql
+   select jobname, schedule, active from cron.job where jobname = 'carwash-contract-notices';
+   ```
+
+   You should see one row. If you get an error or no rows, open **Database → Extensions**, switch on **pg_cron**, then run:
+
+   ```sql
+   select cron.schedule('carwash-contract-notices', '0 5 * * *', $$select public.queue_contract_notices()$$);
+   ```
+
+Reminders go out at 8 AM Nairobi time. Texts need step 6 and your phone number in **More → Settings**;
+without them the reminders still show under **Alerts**.
+
+On a paid Supabase plan, you can add the secret `CONTRACT_TIMEOUT_SECONDS` set to `380`, which gives long contracts more time.
+
 ---
 
 ## Everyday care

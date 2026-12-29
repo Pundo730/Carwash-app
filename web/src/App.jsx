@@ -14,18 +14,20 @@ import Stock from "./pages/Stock";
 import Clients from "./pages/Clients";
 import Staff from "./pages/Staff";
 import Settings from "./pages/Settings";
+import Contracts from "./pages/Contracts";
 
 const PAGES = {
   bay: ["Cars", Bay], new: ["New car", NewCar], count: ["Stock count", StockCount], cash: ["Cash-up", CashUp],
   earn: ["My pay", Earnings], today: ["Today", Today], alerts: ["Alerts", Alerts], prices: ["Prices", Prices],
   stock: ["Stock", Stock], clients: ["Clients", Clients], staff: ["Staff", Staff], settings: ["Settings", Settings],
+  contracts: ["Contracts", Contracts],
 };
 // Bottom bar first, then the rest under More.
 const MENUS = {
   washer: [["bay", "new", "earn"], []],
   cashier: [["bay", "new", "cash", "count"], ["earn"]],
   supervisor: [["bay", "new", "today", "alerts"], ["stock", "cash", "count", "earn"]],
-  owner: [["today", "bay", "alerts", "stock"], ["new", "prices", "clients", "staff", "settings", "cash", "count"]],
+  owner: [["today", "bay", "alerts", "stock"], ["new", "prices", "clients", "staff", "contracts", "settings", "cash", "count"]],
 };
 
 export default function App() {

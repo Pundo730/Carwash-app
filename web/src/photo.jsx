@@ -1,26 +1,29 @@
 import { useEffect, useState } from "react";
 import { db } from "./supabase";
 
-// Shrinks a camera photo to about 1000px and JPEG, so it uploads fast on mobile data.
-function shrink(file) {
+// Shrinks a camera photo and makes it a JPEG, so it uploads fast on mobile data.
+// Contract pages use a bigger size, so small print stays readable, and no stamp, which would cover text.
+export function shrink(file, { max = 1000, stamp = true } = {}) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
     img.onload = () => {
-      const scale = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
       c.width = Math.round(img.width * scale);
       c.height = Math.round(img.height * scale);
       const g = c.getContext("2d");
       g.drawImage(img, 0, 0, c.width, c.height);
       // Stamp the date and time on the photo itself, for the audit trail.
-      const stamp = new Date().toLocaleString("en-KE");
-      g.font = `${Math.max(14, Math.round(c.width / 36))}px sans-serif`;
-      const w = g.measureText(stamp).width + 16;
-      g.fillStyle = "rgba(0,0,0,.55)";
-      g.fillRect(8, c.height - 40, w, 32);
-      g.fillStyle = "#fff";
-      g.fillText(stamp, 16, c.height - 17);
+      if (stamp) {
+        const text = new Date().toLocaleString("en-KE");
+        g.font = `${Math.max(14, Math.round(c.width / 36))}px sans-serif`;
+        const w = g.measureText(text).width + 16;
+        g.fillStyle = "rgba(0,0,0,.55)";
+        g.fillRect(8, c.height - 40, w, 32);
+        g.fillStyle = "#fff";
+        g.fillText(text, 16, c.height - 17);
+      }
       URL.revokeObjectURL(url);
       c.toBlob((b) => (b ? resolve(b) : reject(new Error("The photo couldn't be read."))), "image/jpeg", 0.7);
     };

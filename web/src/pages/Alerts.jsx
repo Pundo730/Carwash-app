@@ -4,7 +4,7 @@ import { useApp, useAction, useLoad, Badge, Empty } from "../ui";
 import { day, time } from "../util";
 
 const KIND = { car: ["Car washed", "ok"], approval: ["Needs you", "warn"], warning: ["Warning", "bad"], stock: ["Stock", "warn"],
-  cancel: ["Cancelled", "bad"], price: ["Change", ""], payment: ["M-Pesa", "ok"], staff: ["Staff", ""], info: ["Info", ""], cash: ["Cash-up", ""] };
+  cancel: ["Cancelled", "bad"], price: ["Change", ""], payment: ["M-Pesa", "ok"], staff: ["Staff", ""], info: ["Info", ""], cash: ["Cash-up", ""], contract: ["Contract", "warn"] };
 
 export default function Alerts() {
   const { tick, me, reload } = useApp();
