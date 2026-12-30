@@ -70,5 +70,3 @@ nav button.on{color:var(--accent)}
 .sheet-in{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:10px 10px calc(90px + env(safe-area-inset-bottom))}
 .sheet-item{display:block;width:100%;text-align:left;background:none;color:var(--text);padding:14px;border-bottom:1px solid var(--line);border-radius:0}
 .login{max-width:420px}
-.pickcard{display:block;width:100%;text-align:left;color:var(--text);font-weight:400}
-.quote{margin:8px 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:14px}

@@ -10,6 +10,3 @@ verify_jwt = false
 
 [functions.manage-staff]
 verify_jwt = true
-
-[functions.read-contract]
-verify_jwt = true
